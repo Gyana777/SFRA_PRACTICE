@@ -8,7 +8,13 @@
             <i class="fa fa-shopping-bag"></i>
             ${Resource.msg('button.addtocart', 'common', null)}
         </button>
-
+        <button
+    class="btn btn-primary js-notify-me"
+    type="button"
+    data-target="#notifyMeModal">
+    Notify Me
+</button>
+     <isinclude template="product/components/notifyMe"/>
         <isinclude template="product/components/addToCartButtonExtension"/>
     </div>
 </div>

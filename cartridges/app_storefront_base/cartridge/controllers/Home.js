@@ -31,11 +31,24 @@ server.get('Show', consentTracking.consent, cache.applyDefaultCache, function (r
     pageMetaHelper.setPageMetaTags(req.pageMetaData, Site.current);
 
     var page = PageMgr.getPage('homepage');
+    res.setViewData({Name: "GYAN"});
+        var cars = [{
+            brand1 : "BMW",
+            brand2 : "BAJAJ",
+            brand3 : '"TATA"'
+        }, "Priti", "Priyanka"];
+
+        var ProductMgr = require('dw/catalog/ProductMgr');
+        var MasterPro = ProductMgr.getProduct("25688632M");
+        var VarinatPro = ProductMgr.getProduct("701644259259M");
+        var ProductSet = ProductMgr.getProduct("in-store-setM");
+        var BoundlePro = ProductMgr.getProduct("womens-jewelry-bundleM");
+        var OptionsPro = ProductMgr.getProduct("nikon-f700-bodyM");
 
     if (page && page.isVisible()) {
         res.page('homepage');
     } else {
-        res.render('home/homePage');
+        res.render('home/homePage', {cars : cars});
     }
     next();
 }, pageMetaData.computedPageMetaData);

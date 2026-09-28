@@ -33,7 +33,14 @@ server.get(
         var Resource = require('dw/web/Resource');
 
         var target = req.querystring.rurl || 1;
-
+        var clickStream= req.session.clickStream;
+        var referer = clickStream.last.referer.toString();
+        var refererUrl = '';
+        const substrings = ["Product-Show", "Search-Show"];
+        var anyMatch = substrings.some(function(sub) { return referer.includes(sub); });
+        if(anyMatch){
+            refererUrl = referer;
+        }
         var rememberMe = false;
         var userName = '';
         var actionUrl = URLUtils.url('Account-Login', 'rurl', target);
@@ -63,7 +70,8 @@ server.get(
             profileForm: profileForm,
             breadcrumbs: breadcrumbs,
             oAuthReentryEndpoint: 1,
-            createAccountUrl: createAccountUrl
+            createAccountUrl: createAccountUrl,
+            refererUrl:refererUrl
         });
 
         next();
@@ -82,8 +90,8 @@ server.get('Logout', function (req, res, next) {
     var URLUtils = require('dw/web/URLUtils');
     var CustomerMgr = require('dw/customer/CustomerMgr');
 
-    CustomerMgr.logoutCustomer(false);
-    res.redirect(URLUtils.url('Home-Show'));
+    CustomerMgr.logoutCustomer(true);
+    res.redirect(URLUtils.url('Login-Show'));
     next();
 });
 
@@ -121,7 +129,7 @@ server.get('OAuthLogin', server.middleware.https, consentTracking.consent, funct
 
         return next();
     }
-
+    
     if (req.querystring.oauthProvider) {
         var oauthProvider = req.querystring.oauthProvider;
         var result = oauthLoginFlowMgr.initiateOAuthLogin(oauthProvider);
@@ -165,6 +173,7 @@ server.get('OAuthReentry', server.middleware.https, consentTracking.consent, fun
     var CustomerMgr = require('dw/customer/CustomerMgr');
     var Transaction = require('dw/system/Transaction');
     var Resource = require('dw/web/Resource');
+    var accountHelpers = require('*/cartridge/scripts/helpers/accountHelpers');
 
     var destination = req.session.privacyCache.store.oauthLoginTargetEndPoint;
 
@@ -202,7 +211,7 @@ server.get('OAuthReentry', server.middleware.https, consentTracking.consent, fun
         return next();
     }
 
-    var userID = externalProfile.id || externalProfile.uid;
+    var userID = externalProfile.id || externalProfile.sub;
     if (!userID) {
         res.render('/error', {
             message: Resource.msg('error.oauth.login.failure', 'login', null)
@@ -265,6 +274,7 @@ server.get('OAuthReentry', server.middleware.https, consentTracking.consent, fun
         Transaction.wrap(function () {
             CustomerMgr.loginExternallyAuthenticatedCustomer(oauthProviderID, userID, false);
         });
+        accountHelpers.mergeStoredBasket();
     } else {
         res.render('/error', {
             message: Resource.msg('error.oauth.login.failure', 'login', null)

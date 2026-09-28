@@ -1,0 +1,103 @@
+{
+    "step-types": {
+        "script-module-step": [
+            {
+                "@type-id": "custom.notifyMeSubscription",
+                "@supports-parallel-execution": "true",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "This job is to send NotifyMe notification",
+                "module": "app_storefront_base/cartridge/scripts/jobs/notifyMeJob.js",
+                "function": "notifyMeNotification",
+                "transactional": "true",
+                "timeout-in-seconds": "900",
+                "parameters": {
+                    "parameter": [
+                        {
+                            "@name": "Pid",
+                            "@type": "string",
+                            "@required": "false",
+                            "description": "Optional product ID to process."
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        },
+                        {
+                            "@code": "FINISHED_WITH_WARNINGS",
+                            "description": "Used when the step finished with warnings."
+                        },
+                        {
+                            "@code": "DONE",
+                            "description": "Email sent successfully"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.exportProductsAbove400",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Exports site products priced above 400 as a CSV file.",
+                "module": "app_storefront_base/cartridge/scripts/jobs/notifyMeJob.js",
+                "function": "exportProductsAbove400",
+                "transactional": "false",
+                "timeout-in-seconds": "900",
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            }
+        ],
+        "chunk-script-module-step": [
+            {
+                "@type-id": "custom.exportProductsAbove400Chunk",
+                "@supports-parallel-execution": "false",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "description": "Exports site products priced above 400 as a CSV file using chunk processing.",
+                "module": "app_storefront_base/cartridge/scripts/jobs/notifyMeChunk.js",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "before-chunk-function": "beforeChunk",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-chunk-function": "afterChunk",
+                "after-step-function": "afterStep",
+                "transactional": "false",
+                "chunk-size": 100,
+                "timeout-in-seconds": "900",
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when the step failed with an error."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when the step finished successfully."
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

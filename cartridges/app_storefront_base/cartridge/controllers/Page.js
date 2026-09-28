@@ -100,7 +100,7 @@ server.get('SetLocale', function (req, res, next) {
     var Transaction = require('dw/system/Transaction');
 
     var currentBasket = BasketMgr.getCurrentBasket();
-
+    
     var QueryString = server.querystring;
     var currency;
     var currentSite = Site.getCurrent();

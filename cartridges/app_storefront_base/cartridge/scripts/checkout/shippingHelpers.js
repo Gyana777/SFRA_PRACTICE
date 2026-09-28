@@ -35,7 +35,7 @@ function getShippingModels(currentBasket, customer, containerView) {
  */
 function getAddressFromRequest(req) {
     return {
-        firstName: req.form.firstName,
+        firsthandlePaymentsame: req.form.firstName,
         lastName: req.form.lastName,
         address1: req.form.address1,
         address2: req.form.address2,
@@ -43,7 +43,8 @@ function getAddressFromRequest(req) {
         stateCode: req.form.stateCode,
         postalCode: req.form.postalCode,
         countryCode: req.form.countryCode,
-        phone: req.form.phone
+        phone: req.form.phone,
+        company: req.form.company
     };
 }
 

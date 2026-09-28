@@ -264,6 +264,10 @@ function handleVariantResponse(response, $productContainer) {
     var isVaraint;
     if (response.product.variationAttributes) {
         updateAttrs(response.product.variationAttributes, $productContainer, response.resources);
+        var PDPUrl=response.product.selectedProductUrl;
+        window.history.pushState({ page: 'PDP' },'',PDPUrl);
+        $('input[name="PId"]').val(response.product.id);
+
         isVaraint = response.product.productType === 'variant';
         if (isChoiceOfBonusProducts && isVaraint) {
             $productContainer.parent('.bonus-product-item')
@@ -360,6 +364,37 @@ function attributeSelect(selectedValueUrl, $productContainer) {
             }
         });
     }
+}
+function NotifyMe() {
+    $("body").on("click",".js-notify-me", function () {
+        $("#notifyMeModal").modal("show");
+    });
+    $("body").on("submit", ".notify-me-form", function (e) {
+        var form = $(this);
+        e.preventDefault();
+        var url = form.attr("action");
+        form.spinner().start();
+        $.ajax({
+            url: url,
+            type: "post",
+            dataType: "json",
+            data: form.serialize(),
+            success: function (data) {
+                form.spinner().stop();
+                if (!data.success) {
+                    window.alert("Unsuccessful");
+                } else {
+                    $("#notifyMeModal").modal("hide");
+                    window.alert(data.Notify);
+                }
+            },
+            error: function (err) {
+                window.alert("Error while updating the data");
+                form.spinner().stop();
+            },
+        });
+        return false;
+    });
 }
 
 /**
@@ -844,5 +879,6 @@ module.exports = {
 
     getPidValue: getPidValue,
     getQuantitySelected: getQuantitySelected,
-    miniCartReportingUrl: miniCartReportingUrl
+    miniCartReportingUrl: miniCartReportingUrl,
+    notifyMe: NotifyMe
 };

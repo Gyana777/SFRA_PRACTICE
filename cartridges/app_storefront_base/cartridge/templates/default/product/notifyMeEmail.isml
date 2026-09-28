@@ -1,0 +1,2 @@
+<p>Your requested product is back in stock.</p>
+<p>Product ID: ${pdict.productId}</p>

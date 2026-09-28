@@ -1,4 +1,4 @@
-<div class="card-body shipping-content">
+ <div class="card-body shipping-content">
     <form class="shipping-form" autocomplete="on" novalidate
           action="${shipmentLoopState
           ? URLUtils.url('CheckoutAddressServices-AddNewAddress')

@@ -219,5 +219,50 @@ module.exports = {
             getContent($(this), $('#content-search-results'));
             $('.show-more-content').remove();
         });
+    },
+    backClick: function () {
+    $(document).on('click', '.product-grid a', function () {
+        // Ignore quick view and other non-product links.
+        if ($(this).hasClass('quickview') || !/Product-Show(?:\?|$)/i.test(this.href)) {
+            return;
+        }
+
+        var $product = $(this).closest('.product, .product-tile');
+        var productElement = $product[0];
+
+        if (!productElement) {
+            return;
+        }
+
+        sessionStorage.setItem('sfra.plp.back.position', JSON.stringify({
+            url: window.location.href,
+            scrollY: window.pageYOffset || window.scrollY || 0,
+            productId: $product.data('pid'),
+            productOffset: productElement.getBoundingClientRect().top,
+            loadedCount: $('.product-grid .product').length,
+            timestamp: Date.now()
+        }));
+    }); 
+},
+
+restoreBackPosition: function () {
+    var state = sessionStorage.getItem('sfra.plp.back.position');
+
+if (state) {
+    state = JSON.parse(state);
+
+    var restoreScroll = function () {
+        window.scrollTo(0, state.scrollY);
+        sessionStorage.removeItem('sfra.plp.back.position');
+    };
+
+    if (document.readyState === 'complete') {
+        setTimeout(restoreScroll, 100);
+    } else {
+        $(window).on('load', function () {
+            setTimeout(restoreScroll, 100);
+        });
     }
+}
+}
 };

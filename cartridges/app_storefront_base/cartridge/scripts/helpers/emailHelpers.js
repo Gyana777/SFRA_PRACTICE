@@ -44,7 +44,8 @@ module.exports = {
         passwordChanged: 3,
         orderConfirmation: 4,
         accountLocked: 5,
-        accountEdited: 6
+        accountEdited: 6,
+        notifyMe: 7
     },
     validateEmail: validateEmail
 };

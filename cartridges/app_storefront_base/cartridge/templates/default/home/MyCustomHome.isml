@@ -1,0 +1,46 @@
+<isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/MyCustom.js');
+        assets.addCss('/css/homePage.css');
+    </isscript>
+<isinclude sf-toolkit="off" template="/common/scripts" /> 
+<iscomment> VVI with out this our client side js will not work as per SFRA implementaion </iscomment>
+
+ <iscookie name="siteCookie" value="This is our private site" />
+<div class="Gyan">
+    <div class="Gyan">
+        <isloop items="${pdict.nameArray}" var="names" status="loopstatus">
+            Count: <isprint value="${loopstatus.count}" encoding="on" />
+            value:<isprint value="${names}" encoding="on" />
+            </br>
+            
+        </isloop>
+    </div>
+</div>
+<isinclude url="" sf-toolkit="on" />
+<isset name="myWifeName" value="PRITIMAYEE NATH" scope="page" />
+
+<isinclude url="${URLUtils.url('MyHome-Show1')}" sf-toolkit="on" />
+<iscomment> <isinclude template="home/MyCustom" sf-toolkit="on" /> </iscomment>
+
+
+
+
+<div class="Gyan1"> 
+<isprint value="${pdict.product.ID}" encoding="on" />
+</div>
+<div class="Gyan"> 
+<isprint value="${pdict.product.name}" encoding="on" />
+</div>
+
+ <div class="row contact-us-submit">
+    <div class="col-sm-6">
+    </div>
+    <div class="col">
+        <div class="form-group">
+            <button class="btn btn-block btn-primary subscribe-contact-us" type="submit" name="submit" value= "${pdict.actionUrl}">
+                ${Resource.msg('label.input.contact-us-submit', 'contactUs', null)}
+            </button>
+        </div>
+    </div>
+</div> 

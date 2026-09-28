@@ -108,6 +108,7 @@ server.post(
         var rememberMe = req.form.loginRememberMe
             ? (!!req.form.loginRememberMe)
             : false;
+		var refererUrl = req.form.refererUrl;
 
         var customerLoginResult = accountHelpers.loginCustomer(email, password, rememberMe);
 
@@ -135,10 +136,11 @@ server.post(
         }
 
         if (customerLoginResult.authenticatedCustomer) {
+            accountHelpers.mergeStoredBasket();
             res.setViewData({ authenticatedCustomer: customerLoginResult.authenticatedCustomer });
             res.json({
                 success: true,
-                redirectUrl: accountHelpers.getLoginRedirectURL(req.querystring.rurl, req.session.privacyCache, false)
+                redirectUrl: refererUrl || accountHelpers.getLoginRedirectURL(req.querystring.rurl, req.session.privacyCache, false)
             });
 
             req.session.privacyCache.set('args', null);
@@ -296,6 +298,7 @@ server.post(
                 }
 
                 if (registrationForm.validForm) {
+                    accountHelpers.mergeStoredBasket();
                     // send a registration email
                     accountHelpers.sendCreateAccountEmail(authenticatedCustomer.profile);
 

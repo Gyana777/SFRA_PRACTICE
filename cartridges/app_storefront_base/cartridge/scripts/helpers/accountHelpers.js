@@ -1,5 +1,7 @@
 'use strict';
 var URLUtils = require('dw/web/URLUtils');
+var HookMgr = require('dw/system/HookMgr');
+var BasketMgr = require('dw/order/BasketMgr');
 var endpoints = require('*/cartridge/config/oAuthRenentryRedirectEndpoints');
 
 /**
@@ -173,10 +175,25 @@ function loginCustomer(email, password, rememberMe) {
     });
 }
 
+/**
+ * Merge a stored registered shopper basket into the current basket after login.
+ */
+function mergeStoredBasket() {
+    var currentBasket = BasketMgr.getCurrentBasket();
+    var storedBasket = BasketMgr.getStoredBasket();
+
+    if (!currentBasket || !storedBasket || !HookMgr.hasHook('dw.order.mergeBasket')) {
+        return;
+    }
+
+    HookMgr.callHook('dw.order.mergeBasket', 'mergeBasket', storedBasket, currentBasket);
+}
+
 module.exports = {
     getLoginRedirectURL: getLoginRedirectURL,
     sendCreateAccountEmail: sendCreateAccountEmail,
     sendPasswordResetEmail: sendPasswordResetEmail,
     sendAccountEditedEmail: sendAccountEditedEmail,
-    loginCustomer: loginCustomer
+    loginCustomer: loginCustomer,
+    mergeStoredBasket: mergeStoredBasket
 };

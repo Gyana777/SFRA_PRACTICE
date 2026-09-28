@@ -1,0 +1,66 @@
+
+ <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+
+    </isscript>
+<div class="modal fade" id="notifyMeModal" tabindex="-1" role="dialog" aria-labelledby="notifyMeModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="notifyMeModalLabel">
+                    NOTIFY ME
+                </h5>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <form class="notify-me-form" action="${URLUtils.url('NotifyMe-Submit')}" method="POST" name="notify-me-form"
+                id="notify-me-form">
+
+                <div class="request-notify-body">
+
+                    <p>
+                        Enter your email to be notified whenever the product is back in stock
+                    </p>
+                    <div>
+                        <label class="form-control-label" for="notify-me-pid">
+                            Pid
+                        </label>
+                        <input name="PId" id="notify-me-product-id" value="${product.id}">
+                    </div>
+
+                    <div class="form-group required">
+
+                        <label class="form-control-label" for="notify-me-email">
+                            Enter Your Email
+                        </label>
+
+                        <input id="notify-me-email" type="email" class="form-control" name="email"
+                            aria-describedby="emailHelp" placeholder="Email" required>
+
+                        <div class="invalid-feedback"></div>
+
+                    </div>
+
+
+
+                </div>
+
+                <div class="send-email-btn">
+
+                    <button id="submitNotifyMeButton" class="btn btn-primary btn-block" type="submit">
+                        Notify Me
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

@@ -125,6 +125,7 @@ function copyCustomerAddressToShipment(address, shipmentOrNull) {
         var countryCode = address.countryCode;
         shippingAddress.setCountryCode(countryCode.value);
         shippingAddress.setPhone(address.phone);
+        shippingAddress.setCompanyName(address.company);
     });
 }
 
@@ -182,6 +183,7 @@ function copyShippingAddressToShipment(shippingData, shipmentOrNull) {
         var countryCode = shippingData.address.countryCode.value ? shippingData.address.countryCode.value : shippingData.address.countryCode;
         shippingAddress.setCountryCode(countryCode);
         shippingAddress.setPhone(shippingData.address.phone);
+        shippingAddress.setCompanyName(shippingData.address.company || '');
 
         ShippingHelper.selectShippingMethod(shipment, shippingData.shippingMethod);
     });

@@ -10,7 +10,11 @@
         },
         {
             "name": "dw.order.calculateTax",
-            "script": "./cartridge/scripts/hooks/cart/calculate.js"
+        "script": "./cartridge/scripts/hooks/cart/calculate.js"
+        },
+        {
+            "name": "dw.order.mergeBasket",
+            "script": "./cartridge/scripts/hooks/basket/merge.js"
         },
         {
             "name": "app.payment.processor.default",

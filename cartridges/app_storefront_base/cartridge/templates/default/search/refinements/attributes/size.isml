@@ -10,6 +10,8 @@
 
         <span aria-hidden="true" class="${refinementValue.swatchId}<isif condition="${refinementValue.selected && refinementValue.selectable}">selected</isif>">
             ${refinementValue.displayValue}
+            (${refinementValue.count})
+
         </span>
 
         <span class="sr-only selected-assistive-text">

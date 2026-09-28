@@ -43,6 +43,8 @@
     </div>
 
     <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+    <input type="hidden" name="${"refererUrl"}" value="${pdict.refererUrl}"/>
 
-    <button type="submit" class="btn btn-block btn-primary">${Resource.msg('button.text.loginform', 'login', null)}</button>
+
+    <button type="submit" class="btn btn-block btn-primary" data-refererUrl="${pdict.refererUrl}">${Resource.msg('button.text.loginform', 'login', null)}</button>
 </form>

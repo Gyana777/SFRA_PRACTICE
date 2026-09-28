@@ -7,7 +7,9 @@
             <isif condition="${address && address.lastName}">${address.lastName}</isif>
         </span>
     </div>
-
+<div class="company">
+        <isif condition="${address && address.companyName}">${address.companyName}</isif>
+    </div>
     <div class="address1">
         <isif condition="${address && address.address1}">${address.address1}</isif>
     </div>

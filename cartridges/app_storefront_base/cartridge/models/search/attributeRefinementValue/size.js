@@ -46,6 +46,7 @@ SizeAttributeValue.prototype.initialize = function () {
         this.refinementDefinition.displayName,
         this.displayValue
     );
+    this.count=this.refinementValue.hitCount;
 };
 
 /**
@@ -71,7 +72,8 @@ function SizeRefinementValueWrapper(productSearch, refinementDefinition, refinem
         'selected',
         'selectable',
         'title',
-        'url'
+        'url',
+        'count'
     ];
     items.forEach(function (item) {
         this[item] = value[item];

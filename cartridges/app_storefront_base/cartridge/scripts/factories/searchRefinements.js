@@ -33,7 +33,7 @@ function getAttributeRefinementValueModel(refinementDefinition) {
  * @param {CategoryAttributeValue} Model - model of the category class
  * @return {Array} - List of categories
  */
-function createCategorySearchRefinement(productSearch, refinementDefinition, Model) {
+function createCategorySearchRefinement(productSearch, refinementDefinition, Model,refinementValues ) {
     var childCategory = null;
     var currentCategory = productSearch.category;
     var topCategory = null;
@@ -42,8 +42,8 @@ function createCategorySearchRefinement(productSearch, refinementDefinition, Mod
         topCategory = new Model(productSearch, refinementDefinition, currentCategory, true);
         insertPoint = topCategory.subCategories;
     } else {
-        topCategory = new Model(productSearch, refinementDefinition, currentCategory.parent);
-        childCategory = new Model(productSearch, refinementDefinition, currentCategory, true);
+        topCategory = new Model(productSearch, refinementDefinition, currentCategory.parent,refinementValues);
+        childCategory = new Model(productSearch, refinementDefinition, currentCategory, true,refinementValues);
         topCategory.subCategories.push(childCategory);
         insertPoint = topCategory.subCategories[0].subCategories;
     }
@@ -111,7 +111,7 @@ function get(productSearch, refinementDefinition, refinementValues) {
     if (refinementDefinition.categoryRefinement) {
         if (productSearch.categorySearch) {
             // return only current category, direct children and direct parent
-            return createCategorySearchRefinement(productSearch, refinementDefinition, Model);
+            return createCategorySearchRefinement(productSearch, refinementDefinition, Model,refinementValues,);
         }
         return createProductSearchRefinement(
             productSearch,

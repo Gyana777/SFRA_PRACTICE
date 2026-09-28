@@ -18,6 +18,8 @@ module.exports = {
 
     addToCart: base.addToCart,
 
+    notifyMe: base.notifyMe,
+
     updateAttributesAndDetails: function () {
         $('body').on('product:statusUpdate', function (e, data) {
             var $productContainer = $('.product-detail[data-pid="' + data.id + '"]');

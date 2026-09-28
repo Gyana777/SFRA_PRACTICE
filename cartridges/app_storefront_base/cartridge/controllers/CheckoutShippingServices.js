@@ -202,6 +202,7 @@ server.post('SelectShippingMethod', server.middleware.https, function (req, res,
                 shippingAddress.setStateCode(address.stateCode || '');
                 shippingAddress.setCountryCode(address.countryCode || '');
                 shippingAddress.setPhone(address.phone || '');
+                shippingAddress.setCompanyName(address.company || '');
 
                 ShippingHelper.selectShippingMethod(shipment, shippingMethodID);
 
@@ -423,7 +424,8 @@ server.post(
                 city: form.shippingAddress.addressFields.city.value,
                 postalCode: form.shippingAddress.addressFields.postalCode.value,
                 countryCode: form.shippingAddress.addressFields.country.value,
-                phone: form.shippingAddress.addressFields.phone.value
+                phone: form.shippingAddress.addressFields.phone.value,
+                company: form.shippingAddress.addressFields.company.value
             };
             if (Object.prototype.hasOwnProperty
                 .call(form.shippingAddress.addressFields, 'states')) {

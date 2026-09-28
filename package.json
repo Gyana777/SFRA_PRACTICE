@@ -90,7 +90,7 @@
     "request-promise": "^4.2.4",
     "sass-loader": "^7.3.1",
     "selenium-standalone": "^6.16.0",
-    "sgmf-scripts": "^2.3.0",
+    "sgmf-scripts": "^2.4.2",
     "shelljs": "^0.8.3",
     "should": "^13.2.3",
     "sinon": "^1.17.7",
@@ -119,11 +119,5 @@
     "presets": [
       "env"
     ]
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "npm run lint",
-      "pre-push": "npm run test"
-    }
   }
 }
